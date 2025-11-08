@@ -1,0 +1,33 @@
+<div class="position-sticky">
+    <div class="row mt-3">
+        <div class="col">
+            <h3>Resumo do Pedido</h3>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col d-flex">
+            <p>Itens inseridos</p>
+            <hr class="text-danger opacity-75 mx-1 flex-grow-1">
+            <p>{{itens}}</p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col d-flex">
+            <p>Qtd total inseridos</p>
+            <hr class="text-danger opacity-75 mx-1 flex-grow-1">
+            <p>{{qtds}}</p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col d-flex">
+            <p>Valor total</p>
+            <hr class="text-danger opacity-75 mx-1 flex-grow-1">
+            <p>R$ {{valor}}</p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            <button (click)="limpar.emit()" type="button" class="btn btn-danger"><i class="bi bi-trash-fill me-2"></i>Limpar carrinho</button>
+        </div>
+    </div>
+</div>

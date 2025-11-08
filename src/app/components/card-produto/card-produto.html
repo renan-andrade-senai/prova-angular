@@ -1,0 +1,17 @@
+<div class="card">
+  <img [src]="produto.arquivo" class="card-img-top">
+  <div class="card-body">
+    <h4 class="card-title">{{produto.nome}}</h4>
+    <p class="card-text">R$ {{produto.preco}}</p>
+    <p class="card-text">{{estoque}} unidades disponíveis</p>
+
+    <div class="d-flex justify-content-between">
+        <input class="w-50 form-control" [value]="produto.quantidade" (input)="tmpValue = $event.target.value" type="number" name="qtd" id="qtd{{produto.nome}}">
+        @if (!produto.pristine) {
+            <button (click)="adicionar()" type="button" class="ms-3 btn btn-warning flex-grow-1"><i class="bi bi-pencil-square me-2"></i>Alterar</button>
+        } @else {
+            <button (click)="adicionar()" type="button" class="ms-3 btn btn-success flex-grow-1"><i class="bi bi-bag-plus-fill me-2"></i>Adicionar</button>
+        }
+    </div>
+  </div>
+</div>

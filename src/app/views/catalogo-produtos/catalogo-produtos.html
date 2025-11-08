@@ -1,0 +1,31 @@
+
+<div class="container">
+    <div class="row mt-2">
+        <div class="col">
+            <input [(ngModel)]="busca" placeholder="Digite o nome de um produto" type="text" name="busca" id="busca" class="form-control">
+        </div>
+    </div>
+    <div class="row mt-1">
+        <div class="col">
+            <div class="form-check">
+                <input [(ngModel)]="somenteInseridos" type="checkbox" name="inseridos" id="inseridos" class="form-check-input">
+                <label class="form-check-label" for="inseridos">Somente inseridos</label>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12 col-lg-9">
+            <div class="row">
+                @for (p of filtrados; track $index) {
+                    <div class="col-6 col-lg-4 mt-3">
+                        <app-card-produto (inserir)="adicionarProduto(p)" [produto]="p"/>
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="vr p-0 my-4 border border-danger border-2 rounded-5"></div>
+        <div class="col">
+            <app-resumo [itens]="itens" [qtds]="qtds" [valor]="valor" (limpar)="limparCarrinho()"/>
+        </div>
+    </div>
+</div>
